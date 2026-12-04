@@ -101,8 +101,21 @@ export function drawStamp(context: Context, canvas: StampCanvas, stamp: Stamp, l
     try {
       if (stamp.kind === 'three-area-circle') {
         drawDateStamp(context, stamp, innerWidth / 2, fontFamily);
+      } else if (stamp.orientation === 'vertical') {
+        let textWidth = innerWidth - layout.edgeWidth * 2;
+        let textHeight = innerHeight - layout.edgeWidth * 2;
+        // Use an inscribed box to keep every line within the outline.
+        if (stamp.kind === 'circle') {
+          textWidth *= Math.SQRT1_2;
+          textHeight *= Math.SQRT1_2;
+        } else {
+          const cornerInset = Math.min(innerRadius, innerWidth / 2, innerHeight / 2) * (1 - Math.SQRT1_2);
+          textWidth -= cornerInset * 2;
+          textHeight -= cornerInset * 2;
+        }
+        drawText(context, stamp.text, 0, fontFamily, textWidth, 'vertical', textHeight);
       } else {
-        drawText(context, stamp.text, 0, fontFamily, innerWidth - layout.edgeWidth * 2, stamp.orientation);
+        drawText(context, stamp.text, 0, fontFamily, innerWidth - layout.edgeWidth * 2);
       }
     } finally {
       context.restore();
@@ -160,17 +173,20 @@ function drawDateStamp(context: Context, stamp: ThreeAreaCircularStamp, radius: 
 }
 
 function drawText(context: Context, text: string | StampText | undefined, centerY: number,
-  fontFamily: string, maxWidth: number, orientation: 'horizontal' | 'vertical' = 'horizontal'): void {
+  fontFamily: string, maxWidth: number, orientation: 'horizontal' | 'vertical' = 'horizontal',
+  maxHeight = Infinity): void {
   const value = typeof text === 'string' ? text : text?.value;
-  if (!value || maxWidth <= 0) return;
+  if (!value || maxWidth <= 0 || maxHeight <= 0) return;
 
   const size = textSize(text);
   if (!Number.isFinite(size) || size <= 0) throw new RangeError('The text size must be finite and positive.');
   const family = typeof text === 'object' ? text.fontFamily ?? fontFamily : fontFamily;
   const lines = orientation === 'vertical' ? verticalLines(value) : value.split(/\r\n|\r|\n/);
-  const lineHeight = size * 1.15;
+  const lineSpacing = 1.15;
+  const fittedSize = Math.min(size, maxHeight / (lines.length * lineSpacing));
+  const lineHeight = fittedSize * lineSpacing;
 
-  context.font = `${size}px ${family}`;
+  context.font = `${fittedSize}px ${family}`;
   context.textAlign = 'center';
   context.textBaseline = 'alphabetic';
   for (const [index, line] of lines.entries()) {
