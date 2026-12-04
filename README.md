@@ -7,11 +7,11 @@ WPF/Blazor/MAUI/VSTO 画像ファイル 勉強用
 
 ## [StampImages.Core.Js](src/StampImages.Core.Js/README.md)
 
-Browser-based TypeScript library for drawing stamp images and exporting transparent PNGs. Includes a standalone preview and download page.
+ブラウザーで印影を描画し、背景が透明な PNG として出力する TypeScript ライブラリーです。印影をプレビューしてダウンロードできる単体のページも付属します。
 
 ## [StampImages.Core.Wasm](src/StampImages.Core.Wasm/README.md)
 
-Browser JavaScript module that calls the C# SkiaSharp renderer via WebAssembly and returns transparent PNGs.
+ブラウザーの JavaScript から WebAssembly 経由で C# の SkiaSharp 描画処理を呼び出し、背景が透明な PNG を生成します。
 
 ## StampImages.Core.SkiaSharp  
 
@@ -29,7 +29,7 @@ netstandard2.0
 
 netstandard2.0  
 
-[system-drawing-common-windows-only](https://docs.microsoft.com/ja-jp/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only)
+[.NET 6 以降の System.Drawing.Common は Windows のみ対応](https://docs.microsoft.com/ja-jp/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only)
 * [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/)  
 * StampImages.Core
 
@@ -37,7 +37,7 @@ netstandard2.0
 --- 
 
 
-![stamp-20210705221944](https://user-images.githubusercontent.com/17096601/124477676-3f0a0980-dddf-11eb-92ca-6b2e06e659a7.png)
+![日付印の例](https://user-images.githubusercontent.com/17096601/124477676-3f0a0980-dddf-11eb-92ca-6b2e06e659a7.png)
 
 ```C#
 StampImageFactory stampImageFactory = new StampImageFactory(new StampImageFactoryConfig());
@@ -58,7 +58,7 @@ using (stamp)
 --- 
 
 
-![stamp-20210705222034](https://user-images.githubusercontent.com/17096601/124477687-429d9080-dddf-11eb-9e29-b7225389f8ce.png)
+![角印の例](https://user-images.githubusercontent.com/17096601/124477687-429d9080-dddf-11eb-9e29-b7225389f8ce.png)
 
 ```C#
 StampImageFactory stampImageFactory = new StampImageFactory(new StampImageFactoryConfig());
@@ -81,7 +81,7 @@ using (var bitmap = stampImageFactory.Create(stamp))
 --- 
 
 
-![stamp_images](https://user-images.githubusercontent.com/17096601/125439174-af5be80d-0eec-449b-b639-f57e2de5033c.png)
+![かすれ加工を施した角印の例](https://user-images.githubusercontent.com/17096601/125439174-af5be80d-0eec-449b-b639-f57e2de5033c.png)
 [Stardos Stencil](https://fonts.google.com/specimen/Stardos+Stencil) (OFL)
 
 ```C#
@@ -119,7 +119,7 @@ WPF
 
 
 
-![StampImages App WPF](https://user-images.githubusercontent.com/17096601/124384844-1960ff80-dd0e-11eb-90a6-54da2271038a.gif)
+![WPF アプリの操作例](https://user-images.githubusercontent.com/17096601/124384844-1960ff80-dd0e-11eb-90a6-54da2271038a.gif)
 
 <!-- [キャプチャー:ScreenToGif](https://github.com/NickeManarin/ScreenToGif) -->
 
@@ -128,28 +128,28 @@ WPF
 ## [StampImages.WebApp.Blazor](https://github.com/try0/StampImages/tree/main/src/StampImages.WebApp.Blazor)
 
 netcoreapp3.1  
-Blazor(Server-Side)  
+サーバー側で動作する Blazor アプリです。
 
 
 [Index.razor](https://github.com/try0/StampImages/blob/main/src/StampImages.WebApp.Blazor/Pages/Index.razor)
-![StampImages WebApp Blazor](https://user-images.githubusercontent.com/17096601/124589108-91f1c880-de94-11eb-8398-20e89e30ad91.gif)
+![Blazor アプリの操作例](https://user-images.githubusercontent.com/17096601/124589108-91f1c880-de94-11eb-8398-20e89e30ad91.gif)
 
 --- 
 
 
 ## [StampImages.OfficeAddIn.Excel.Js](src/StampImages.OfficeAddIn.Excel.Js/README.md)
 
-Office.js add-in for creating, previewing, and placing stamp images in Excel. Uses StampImages.Core.Js for rendering.
+Excel で印影の作成、プレビュー、押印ができる Office.js アドインです。印影の描画には StampImages.Core.Js を使います。
 
 ## [StampImages.OfficeAddIn.Excel](https://github.com/try0/StampImages/tree/main/src/StampImages.OfficeAddIn.Excel)
 
-![ExcelAddIn](https://user-images.githubusercontent.com/17096601/149621776-931281ad-02fc-4729-8743-f20ace5fd70d.gif)
+![Excel アドインの操作例](https://user-images.githubusercontent.com/17096601/149621776-931281ad-02fc-4729-8743-f20ace5fd70d.gif)
 
 
 ---
 
 ## [StampImages.App.MAUI](https://github.com/try0/StampImages/tree/main/src/StampImages.App.MAUI)
 
-![maui](https://user-images.githubusercontent.com/17096601/187679806-e5c05c7d-5e5e-40fa-bbfb-ebedb8767ac2.jpg)
+![MAUI アプリの画面](https://user-images.githubusercontent.com/17096601/187679806-e5c05c7d-5e5e-40fa-bbfb-ebedb8767ac2.jpg)
 
 

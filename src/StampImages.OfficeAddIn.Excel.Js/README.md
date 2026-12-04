@@ -1,4 +1,4 @@
-# StampImages for Excel（Office.js）
+# Excel 用 StampImages アドイン（Office.js）
 
 Excel のリボンに **StampImages** タブを追加します。**スタンプ設定**を開くと、日付印・丸印・角印を編集してプレビューできます。印影設定はアドインを実行するブラウザーまたは WebView に保存します。印影は [StampImages.Core.Js](../StampImages.Core.Js) が端末内で生成します。
 
@@ -38,7 +38,7 @@ npm start
 
 ## ビルドと配布
 
-### GitHub Pages
+### GitHub Pages で公開する
 
 1. アドインと TypeScript コアのソース、`.github/workflows/deploy-excel-addin-pages.yml` を GitHub の既定ブランチに反映します。
 2. リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。 [GitHub の手順](https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
