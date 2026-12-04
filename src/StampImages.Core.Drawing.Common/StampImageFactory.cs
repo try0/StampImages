@@ -123,6 +123,7 @@ namespace StampImages.Core
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
             Pen edgePen = new Pen(stamp.Color)
             {
                 Width = stamp.EdgeWidth
@@ -135,13 +136,7 @@ namespace StampImages.Core
             graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
             graphics.SmoothingMode = SmoothingMode.HighQuality;
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-            graphics.TranslateTransform(-halfImageWidth, -halfImageHeight);
-            graphics.RotateTransform(-stamp.RotationAngle, MatrixOrder.Append);
-            graphics.TranslateTransform(halfImageWidth, halfImageHeight, MatrixOrder.Append);
+            RotateGraphics(graphics, stamp.RotationAngle, imageSize, imageSize);
 
 
 
@@ -361,6 +356,7 @@ namespace StampImages.Core
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
 
             Pen edgePen = new Pen(stamp.Color)
             {
@@ -368,9 +364,7 @@ namespace StampImages.Core
             };
 
             // 回転後にひつような描画サイズへ更新
-            Size rotatedSize = new Size(imageWidth, imageHeight).GetRotatedContainerSize(stamp.RotationAngle);
-            imageWidth = rotatedSize.Width;
-            imageHeight = rotatedSize.Height;
+            Size rotatedSize = imageSize.GetRotatedContainerSize(stamp.RotationAngle);
 
             Bitmap stampImage = new Bitmap(rotatedSize.Width, rotatedSize.Height);
 
@@ -378,14 +372,7 @@ namespace StampImages.Core
 
             graphics.SmoothingMode = SmoothingMode.HighQuality;
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-
-            graphics.TranslateTransform(-halfImageWidth, -halfImageHeight);
-            graphics.RotateTransform(-stamp.RotationAngle, MatrixOrder.Append);
-            graphics.TranslateTransform(halfImageWidth, halfImageHeight, MatrixOrder.Append);
+            RotateGraphics(graphics, stamp.RotationAngle, imageSize, rotatedSize);
 
 
             int stampWidth = stamp.Size.Width;
@@ -508,32 +495,23 @@ namespace StampImages.Core
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
 
             Pen edgePen = new Pen(stamp.Color)
             {
                 Width = stamp.EdgeWidth
             };
 
-            if (stamp.Size.Width != stamp.Size.Height)
-            {
-                Size rotatedSize = new Size(imageWidth, imageHeight).GetRotatedContainerSize(stamp.RotationAngle);
-                imageWidth = rotatedSize.Width;
-                imageHeight = rotatedSize.Height;
-            }
-
-            Bitmap stampImage = new Bitmap(imageWidth, imageHeight);
+            Size rotatedSize = stamp.Size.Width == stamp.Size.Height
+                ? imageSize
+                : imageSize.GetRotatedContainerSize(stamp.RotationAngle);
+            Bitmap stampImage = new Bitmap(rotatedSize.Width, rotatedSize.Height);
 
             Graphics graphics = Graphics.FromImage(stampImage);
 
             graphics.SmoothingMode = SmoothingMode.HighQuality;
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-            graphics.TranslateTransform(-halfImageWidth, -halfImageHeight);
-            graphics.RotateTransform(-stamp.RotationAngle, MatrixOrder.Append);
-            graphics.TranslateTransform(halfImageWidth, halfImageHeight, MatrixOrder.Append);
+            RotateGraphics(graphics, stamp.RotationAngle, imageSize, rotatedSize);
 
 
             int stampWidth = stamp.Size.Width;
@@ -644,6 +622,13 @@ namespace StampImages.Core
         /// </summary>
         /// <param name="stamp"></param>
         /// <param name="stampImage"></param>
+        private static void RotateGraphics(Graphics graphics, int angle, Size imageSize, Size canvasSize)
+        {
+            graphics.TranslateTransform(-imageSize.Width / 2f, -imageSize.Height / 2f);
+            graphics.RotateTransform(-(angle % 360), MatrixOrder.Append);
+            graphics.TranslateTransform(canvasSize.Width / 2f, canvasSize.Height / 2f, MatrixOrder.Append);
+        }
+
         static void AppendEffects(BaseStamp stamp, Bitmap stampImage)
         {
             if (stamp.EffectTypes.Contains(StampEffectType.Grunge))

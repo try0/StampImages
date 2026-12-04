@@ -120,6 +120,7 @@ namespace StampImages.Core.SkiaSharp
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
 
             SKPaint edgePaint = new SKPaint();
             edgePaint.Color = new SKColor(stamp.Color.R, stamp.Color.G, stamp.Color.B);
@@ -134,13 +135,7 @@ namespace StampImages.Core.SkiaSharp
             graphics.Clear(SKColors.Transparent);
 
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-            graphics.Translate(-halfImageWidth, -halfImageHeight);
-            graphics.RotateDegrees(-stamp.RotationAngle);
-            graphics.Translate(halfImageWidth, halfImageHeight);
+            RotateCanvas(graphics, stamp.RotationAngle, imageSize, imageSize);
 
 
 
@@ -344,6 +339,7 @@ namespace StampImages.Core.SkiaSharp
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
 
             SKPaint edgePaint = new SKPaint();
             edgePaint.Color = new SKColor(stamp.Color.R, stamp.Color.G, stamp.Color.B);
@@ -353,9 +349,7 @@ namespace StampImages.Core.SkiaSharp
 
 
             // 回転後にひつような描画サイズへ更新
-            Size rotatedSize = new Size(imageWidth, imageHeight).GetRotatedContainerSize(stamp.RotationAngle);
-            imageWidth = rotatedSize.Width;
-            imageHeight = rotatedSize.Height;
+            Size rotatedSize = imageSize.GetRotatedContainerSize(stamp.RotationAngle);
 
             SKBitmap stampImage = new SKBitmap(rotatedSize.Width, rotatedSize.Height);
 
@@ -363,14 +357,7 @@ namespace StampImages.Core.SkiaSharp
             graphics.Clear(SKColors.Transparent);
 
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-
-            graphics.Translate(-halfImageWidth, -halfImageHeight);
-            graphics.RotateDegrees(-stamp.RotationAngle);
-            graphics.Translate(halfImageWidth, halfImageHeight);
+            RotateCanvas(graphics, stamp.RotationAngle, imageSize, rotatedSize);
 
 
             int stampWidth = stamp.Size.Width;
@@ -483,58 +470,44 @@ namespace StampImages.Core.SkiaSharp
 
             int imageWidth = stamp.Size.Width + stamp.Margin.LeftRight * 2;
             int imageHeight = stamp.Size.Height + stamp.Margin.TopBottom * 2;
+            Size imageSize = new Size(imageWidth, imageHeight);
 
             SKPaint edgePaint = new SKPaint();
             edgePaint.Color = new SKColor(stamp.Color.R, stamp.Color.G, stamp.Color.B);
             edgePaint.StrokeWidth = stamp.EdgeWidth;
             edgePaint.Style = SKPaintStyle.Stroke;
 
-            if (stamp.Size.Width != stamp.Size.Height)
-            {
-                Size rotatedSize = new Size(imageWidth, imageHeight).GetRotatedContainerSize(stamp.RotationAngle);
-                imageWidth = rotatedSize.Width;
-                imageHeight = rotatedSize.Height;
-            }
-
-            SKBitmap stampImage = new SKBitmap(imageWidth, imageHeight);
+            Size rotatedSize = stamp.Size.Width == stamp.Size.Height
+                ? imageSize
+                : imageSize.GetRotatedContainerSize(stamp.RotationAngle);
+            SKBitmap stampImage = new SKBitmap(rotatedSize.Width, rotatedSize.Height);
 
             SKCanvas graphics = new SKCanvas(stampImage);
             graphics.Clear(SKColors.Transparent);
 
-            // 回転
-            int halfImageWidth = imageWidth / 2;
-            int halfImageHeight = imageHeight / 2;
-
-            graphics.Translate(-halfImageWidth, -halfImageHeight);
-            graphics.RotateDegrees(-stamp.RotationAngle);
-            graphics.Translate(halfImageWidth, halfImageHeight);
+            RotateCanvas(graphics, stamp.RotationAngle, imageSize, rotatedSize);
 
 
-            int stampWidth = stamp.Size.Width;
-            int stampHeight = stamp.Size.Height;
-
-
-            int outerSpaceX = (imageWidth - stamp.Size.Width) / 2;
-            int outerSpaceY = (imageHeight - stamp.Size.Height) / 2;
-
+            float centerX = imageWidth / 2f;
+            float centerY = imageHeight / 2f;
+            float radiusX = stamp.Size.Width / 2f;
+            float radiusY = stamp.Size.Height / 2f;
 
             // 2重円
             if (stamp.EdgeType == StampEdgeType.Double)
             {
                 // 外円描画
-                graphics.DrawOval(imageWidth / 2, imageHeight / 2, stampWidth / 2 - outerSpaceX, stampHeight / 2 - outerSpaceY, edgePaint);
+                graphics.DrawOval(centerX, centerY, radiusX, radiusY, edgePaint);
 
 
                 // 内円の設定へ更新
-                stampWidth -= stamp.DoubleEdgeOffset * 2;
-                stampHeight -= stamp.DoubleEdgeOffset * 2;
-                outerSpaceX += stamp.DoubleEdgeOffset;
-                outerSpaceY += stamp.DoubleEdgeOffset;
+                radiusX -= stamp.DoubleEdgeOffset;
+                radiusY -= stamp.DoubleEdgeOffset;
 
             }
 
             // 印鑑の縁
-            graphics.DrawOval(imageWidth / 2, imageHeight / 2, stampWidth / 2 - outerSpaceX, stampHeight / 2 - outerSpaceY, edgePaint);
+            graphics.DrawOval(centerX, centerY, radiusX, radiusY, edgePaint);
 
             if (stamp.IsFillColor)
             {
@@ -543,7 +516,7 @@ namespace StampImages.Core.SkiaSharp
                     fillEdgePaint.Color = new SKColor(stamp.Color.R, stamp.Color.G, stamp.Color.B);
                     fillEdgePaint.Style = SKPaintStyle.Fill;
 
-                    graphics.DrawOval(imageWidth / 2, imageHeight / 2, stampWidth / 2 - outerSpaceX, stampHeight / 2 - outerSpaceY, fillEdgePaint);
+                    graphics.DrawOval(centerX, centerY, radiusX, radiusY, fillEdgePaint);
                 }
             }
 
@@ -602,6 +575,13 @@ namespace StampImages.Core.SkiaSharp
         /// </summary>
         /// <param name="stamp"></param>
         /// <param name="stampImage"></param>
+        private static void RotateCanvas(SKCanvas canvas, int angle, Size imageSize, Size canvasSize)
+        {
+            canvas.Translate(canvasSize.Width / 2f, canvasSize.Height / 2f);
+            canvas.RotateDegrees(-(angle % 360));
+            canvas.Translate(-imageSize.Width / 2f, -imageSize.Height / 2f);
+        }
+
         static void AppendEffects(BaseStamp stamp, SKBitmap stampImage)
         {
             if (stamp.EffectTypes.Contains(StampEffectType.Grunge))

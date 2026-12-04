@@ -19,17 +19,22 @@ namespace StampImages.Core
         /// <returns></returns>
         public static Size GetRotatedContainerSize(this Size size, int angle)
         {
+            angle = Math.Abs(angle % 180);
             if (angle == 0)
             {
                 return size;
             }
 
-            angle %= 90;
+            if (angle == 90)
+            {
+                return new Size(size.Height, size.Width);
+            }
 
-            int width = (int)Math.Abs(size.Width * Math.Sin(StampUtils.ConvertToRadian(90 - angle)) + Math.Abs(size.Height * Math.Sin(StampUtils.ConvertToRadian(angle)))); 
-            int height = (int)Math.Abs(size.Height * Math.Sin(StampUtils.ConvertToRadian(90 - angle)) + Math.Abs(size.Width * Math.Sin(StampUtils.ConvertToRadian(angle))));
-
-
+            double radians = StampUtils.ConvertToRadian(angle);
+            double cosine = Math.Abs(Math.Cos(radians));
+            double sine = Math.Sin(radians);
+            int width = (int)Math.Ceiling(size.Width * cosine + size.Height * sine);
+            int height = (int)Math.Ceiling(size.Height * cosine + size.Width * sine);
             return new Size(width, height);
 
         }
