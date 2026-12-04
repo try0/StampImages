@@ -21,6 +21,7 @@ if (!manifest.includes(`${developmentOrigin}/`)) {
 
 await writeFile(manifestPath, manifest.replaceAll(`${developmentOrigin}/`, () => `${xmlBase}/`));
 await copyFile(new URL('../../../LICENSE', import.meta.url), new URL('../dist/LICENSE', import.meta.url));
-await copyFile(new URL('./Register-StampImagesExcel.ps1', import.meta.url),
-  new URL('../dist/Register-StampImagesExcel.ps1', import.meta.url));
+for (const script of ['Register-StampImagesExcel.cmd', 'Register-StampImagesExcel.ps1']) {
+  await copyFile(new URL(script, import.meta.url), new URL('../dist/' + script, import.meta.url));
+}
 console.log(`Pages manifest: ${publishedBase}/manifest.xml`);

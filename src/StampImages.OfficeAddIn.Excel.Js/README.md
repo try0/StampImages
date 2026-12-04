@@ -50,11 +50,7 @@ npm start
 ### 配布 ZIP から Windows 版 Excel に追加する
 
 1. 公開先から `StampImages.Excel.Windows.zip` をダウンロードして展開します。`try0/StampImages` の既定の公開先では `https://try0.github.io/StampImages/StampImages.Excel.Windows.zip` です。
-2. Excel を閉じ、展開したフォルダーを PowerShell で開いて、次のコマンドを実行します。
+2. Excel を閉じ、展開したフォルダーの **Register-StampImagesExcel.cmd** をダブルクリックします。ランチャーは今回の PowerShell の起動に限って実行ポリシーを指定します。
 
-   ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Register-StampImagesExcel.ps1
-   ```
-
-   ローカルに展開した場合は、自分のアカウントに読み取りを許可した共有フォルダーを初回に作ります。Windows の管理者確認が表示されたら承認してください。共有フォルダーに展開した場合は、その共有パスを登録します。実行ポリシーの指定は、この起動に適用されます。
+   ローカルに展開した場合は、自分のアカウントに読み取りを許可した共有フォルダーを初回に作ります。Windows の管理者確認が表示されたら承認してください。共有フォルダーに展開した場合は、その共有パスを登録します。
 3. Excel を開き、**ホーム → アドイン → 詳細設定 → 共有フォルダー**から **StampImages** を追加します。 [Microsoft の Windows 向け手順](https://learn.microsoft.com/ja-jp/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins)
