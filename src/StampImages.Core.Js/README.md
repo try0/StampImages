@@ -15,11 +15,11 @@ Vite が表示する URL を開くと、スタンプを編集してプレビュ�
 
 ## ライブラリーとして使う
 
-`npm run build` で ESM (`dist/stamp-images.js`) と TypeScript の型定義を出力します。ワークスペースやローカル依存に追加した場合は `@stampimages/core` として import できます。ブラウザーの `<script type="module">` からは、出力した ESM を相対 URL で直接 import できます。
+`npm run build` で ESM (`dist/stamp-images.js`) と TypeScript の型定義を出力します。ワークスペースやローカル依存に追加した場合は `@try0/stampimages` として import できます。ブラウザーの `<script type="module">` からは、出力した ESM を相対 URL で直接 import できます。
 
 ```ts
-import { createStampPng, createStampPngBase64, renderStamp } from '@stampimages/core';
-import type { Stamp } from '@stampimages/core';
+import { createStampPng, createStampPngBase64, renderStamp } from '@try0/stampimages';
+import type { Stamp } from '@try0/stampimages';
 
 const stamp: Stamp = {
   kind: 'three-area-circle',
