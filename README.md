@@ -9,6 +9,10 @@ WPF/Blazor/MAUI/VSTO 画像ファイル 勉強用
 
 Browser-based TypeScript library for drawing stamp images and exporting transparent PNGs. Includes a standalone preview and download page.
 
+## [StampImages.Core.Wasm](src/StampImages.Core.Wasm/README.md)
+
+Browser JavaScript module that calls the C# SkiaSharp renderer via WebAssembly and returns transparent PNGs.
+
 ## StampImages.Core.SkiaSharp  
 
 [![Nuget](https://img.shields.io/nuget/v/StampImages.Core)](https://www.nuget.org/packages/StampImages.Core.SkiaSharp/)
