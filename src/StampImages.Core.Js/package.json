@@ -1,0 +1,29 @@
+{
+  "name": "@stampimages/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "files": ["dist"],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/stamp-images.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build --configLoader runner && tsc -p tsconfig.lib.json",
+    "build:demo": "vite build --configLoader runner --mode demo",
+    "preview": "vite preview --configLoader runner --outDir dist-demo"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

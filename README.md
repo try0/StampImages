@@ -5,6 +5,10 @@
 印鑑画像 日付印 データネーム印 職印 スタンプ はんこ ただの画像  
 WPF/Blazor/MAUI/VSTO 画像ファイル 勉強用
 
+## [StampImages.Core.Js](src/StampImages.Core.Js/README.md)
+
+Browser-based TypeScript library for drawing stamp images and exporting transparent PNGs. Includes a standalone preview and download page.
+
 ## StampImages.Core.SkiaSharp  
 
 [![Nuget](https://img.shields.io/nuget/v/StampImages.Core)](https://www.nuget.org/packages/StampImages.Core.SkiaSharp/)

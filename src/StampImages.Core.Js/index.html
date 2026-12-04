@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StampImages</title>
+    <script type="module" src="/demo/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>StampImages</h1>
+      <div class="editor">
+        <form id="settings">
+          <label>印影の種類
+            <select name="kind">
+              <option value="three-area-circle">日付印</option>
+              <option value="circle">丸印</option>
+              <option value="rectangle">角印</option>
+            </select>
+          </label>
+          <div id="date-fields" class="fields">
+            <label>上段<input name="topText" value="営業部"></label>
+            <label>中段<input name="middleText"></label>
+            <label>下段<input name="bottomText" value="山田"></label>
+          </div>
+          <div id="single-fields" class="fields" hidden>
+            <label>文字<input name="text" value="承認"></label>
+            <label>文字の向き
+              <select name="orientation">
+                <option value="horizontal">横書き</option>
+                <option value="vertical">縦書き</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>色<input name="color" type="color" value="#ef454a"></label>
+            <label>枠線
+              <select name="edge">
+                <option value="single">一重</option>
+                <option value="double">二重</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"><input name="filled" type="checkbox"> 塗りつぶし</label>
+          <label class="check"><input name="grunge" type="checkbox"> かすれ</label>
+          <label class="check"><input name="noise" type="checkbox"> ノイズ</label>
+        </form>
+        <section class="preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">プレビュー</h2>
+          <div class="image"><canvas id="stamp" role="img" aria-label="印影"></canvas></div>
+          <a id="download" download="stamp.png">PNG を保存</a>
+          <p id="error" role="alert" hidden></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
