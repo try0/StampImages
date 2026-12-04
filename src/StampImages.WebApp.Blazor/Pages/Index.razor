@@ -143,7 +143,7 @@
     /// <returns></returns>
     public byte[] GetStampImageData()
     {
-        StampImageFactory imageFactory = new StampImageFactory();
+        using var imageFactory = new StampImageFactory();
         var stamp = new ThreeAreaCircularStamp
         {
             Color = Model.Color,
@@ -153,7 +153,8 @@
             BottomText = new StampText { Value = Model.BottomText, Size = Model.BottomFontSize },
         };
 
-        using (var bitmap = imageFactory.Resize(imageFactory.Create(stamp), 128, 128))
+        using (var source = imageFactory.Create(stamp))
+        using (var bitmap = imageFactory.Resize(source, 128, 128))
         using (var ms = new MemoryStream())
         {
             bitmap.Save(ms, System.Drawing.Imaging.ImageFormat.Png);

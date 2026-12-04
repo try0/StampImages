@@ -16,7 +16,6 @@ namespace StampImages.App.MAUI
         private FontProvider fontProvider = new FontProvider();
         private bool init = true;
         private Random random = new Random();
-        private Stream stream;
 
 
         public MainPage()
@@ -101,27 +100,15 @@ namespace StampImages.App.MAUI
                 stamp.EffectTypes.Add(StampEffectType.Noise);
             }
 
-            try
+            byte[] pngBytes = await Task.Run(() =>
             {
-                if (stream != null)
-                {
-                    stream.Dispose();
-                    stream = null;
-                }
-            }
-            catch (Exception ignore)
-            {
-            }
-
-
-            stream = await Task.Run(() =>
-            {
-                SKBitmap bitmap = stampImageFactory.Create(stamp);
-                SKImage image = SKImage.FromBitmap(bitmap);
-                return image.Encode().AsStream();
+                using var bitmap = stampImageFactory.Create(stamp);
+                using var png = bitmap.Encode(SKEncodedImageFormat.Png, 100)
+                    ?? throw new InvalidOperationException("The stamp could not be encoded as PNG.");
+                return png.ToArray();
             });
 
-            img.Source = ImageSource.FromStream(() => stream);
+            img.Source = ImageSource.FromStream(() => new MemoryStream(pngBytes, writable: false));
 
             UpdateBtn.IsEnabled = true;
             FontPicker.IsEnabled = true;

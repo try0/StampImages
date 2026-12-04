@@ -138,7 +138,7 @@
     /// <returns></returns>
     public byte[] GetStampImageData()
     {
-        StampImageFactory imageFactory = new StampImageFactory();
+        using var imageFactory = new StampImageFactory();
         var stamp = new ThreeAreaCircularStamp
             {
                 Color = Model.Color,
@@ -150,8 +150,9 @@
 
         using (var bitmap = imageFactory.Create(stamp))
         {
-            SKData png = bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
-            
+            using var png = bitmap.Encode(SKEncodedImageFormat.Png, 100)
+                ?? throw new InvalidOperationException("The stamp could not be encoded as PNG.");
+
             return png.Span.ToArray();
         }
     }
