@@ -270,7 +270,7 @@ namespace StampImages.Core.SkiaSharp
             {
                 using (SKPaint fontPaint = new SKPaint())
                 {
-                    fontPaint.Typeface = Config.SKTypefaceProvider.Invoke(topText.FontFamily);
+                    fontPaint.Typeface = Config.SKTypefaceProvider.Invoke(middleText.FontFamily);
                     fontPaint.TextSize = middleText.Size;
                     fontPaint.TextAlign = SKTextAlign.Center;
                     if (stamp.IsFillColor)
@@ -299,7 +299,7 @@ namespace StampImages.Core.SkiaSharp
 
                 using (SKPaint fontPaint = new SKPaint())
                 {
-                    fontPaint.Typeface = Config.SKTypefaceProvider.Invoke(topText.FontFamily);
+                    fontPaint.Typeface = Config.SKTypefaceProvider.Invoke(bottomText.FontFamily);
                     fontPaint.TextSize = bottomText.Size;
                     fontPaint.TextAlign = SKTextAlign.Center;
                     if (stamp.IsFillColor)
