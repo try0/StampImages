@@ -1,6 +1,6 @@
 # Excel 用 StampImages アドイン（Office.js）
 
-Excel のリボンに **StampImages** タブを追加します。**スタンプ設定**を開くと、日付印・丸印・角印を編集してプレビューできます。印影設定はアドインを実行するブラウザーまたは WebView に保存します。印影は [StampImages.Core.Js](../StampImages.Core.Js) が端末内で生成します。
+Excel のリボンに **StampImages** タブを追加します。**スタンプ設定**を開くと、日付印・丸印・角印を編集してプレビューできます。スタンプの設定はアドインを実行するブラウザーまたは WebView に保存します。スタンプ画像は [StampImages.Core.Js](../StampImages.Core.Js) が端末内で生成します。
 
 文字サイズは日付印の上段・中段・下段ごとに指定できます。丸印・角印では文字欄の横で変更できます。Excel 上での画像全体の大きさは **押印サイズ (pt)** で調整します。
 

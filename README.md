@@ -7,7 +7,7 @@ WPF/Blazor/MAUI/VSTO 画像ファイル 勉強用
 
 ## [StampImages.Core.Js](src/StampImages.Core.Js/README.md)
 
-ブラウザーで印影を描画し、背景が透明な PNG として出力する TypeScript ライブラリーです。印影をプレビューしてダウンロードできる単体のページも付属します。
+ブラウザーでスタンプ画像を作り、背景が透明な PNG として出力する TypeScript ライブラリーです。スタンプをプレビューしてダウンロードできるページも付属します。
 
 ## [StampImages.Core.Wasm](src/StampImages.Core.Wasm/README.md)
 
@@ -139,7 +139,7 @@ netcoreapp3.1
 
 ## [StampImages.OfficeAddIn.Excel.Js](src/StampImages.OfficeAddIn.Excel.Js/README.md)
 
-Excel で印影の作成、プレビュー、押印ができる Office.js アドインです。印影の描画には StampImages.Core.Js を使います。
+Excel でスタンプを作成・プレビューし、シートに貼り付けられる Office.js アドインです。スタンプ画像の生成には StampImages.Core.Js を使います。
 
 ## [StampImages.OfficeAddIn.Excel](https://github.com/try0/StampImages/tree/main/src/StampImages.OfficeAddIn.Excel)
 

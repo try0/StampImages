@@ -36,9 +36,9 @@ const png = await createStampPng({
 document.querySelector('img').src = URL.createObjectURL(png);
 ```
 
-`createStampPng` は `Promise<Blob>`、`createStampPngBytes` は同じ引数で `Promise<Uint8Array>` を返します。文字のある印影には対象の文字を収録した TTF または OTF を `font` として渡します。1 回の呼び出しにつき 1 書体を使います。文字なしの印影では第 2 引数を省略できます。
+`createStampPng` は `Promise<Blob>`、`createStampPngBytes` は同じ引数で `Promise<Uint8Array>` を返します。スタンプに文字を入れる場合は、その文字を収録した TTF または OTF を `font` として渡します。1 回の呼び出しにつき 1 書体を使います。文字を入れない場合は第 2 引数を省略できます。
 
 - 共通項目は `width`、`height`、`margin: { horizontal, vertical }`、`color`（`#RRGGBB`）、`filled`、`edge`（`single` または `double`）、`edgeWidth`、`doubleEdgeOffset`、`rotation`、`effects`（`noise`、`grunge`）です。省略時は C# 版の既定値を使います。
-- 余白と回転を含む PNG の幅・高さは、それぞれ最大 4096 ピクセルです。二重線の内枠が印影に収まるように `doubleEdgeOffset` を指定します。
+- 余白と回転を含む PNG の幅・高さは、それぞれ最大 4096 ピクセルです。二重線の間隔は、内側の線がスタンプに収まるように `doubleEdgeOffset` で指定します。
 - `kind: 'circle'` または `'rectangle'` では `text` と `orientation`（`horizontal` または `vertical`）を指定できます。角印では `cornerRadius` も指定できます。
 - `kind: 'three-area-circle'` では `topText`、`middleText`、`bottomText`、`dividerWidth`、`topBottomTextOffset` を指定できます。各テキスト欄は文字列または `{ value, size }` を受け取ります。
