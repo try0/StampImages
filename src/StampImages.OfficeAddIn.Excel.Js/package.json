@@ -1,0 +1,28 @@
+{
+  "name": "@stampimages/excel-add-in",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "office-addin-debugging start public/manifest.xml desktop --app excel --dev-server \"npm run dev\" --dev-server-port 3000 --no-debug --no-live-reload",
+    "stop": "office-addin-debugging stop public/manifest.xml",
+    "certs": "office-addin-dev-certs install",
+    "dev": "vite --configLoader runner",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build --configLoader runner",
+    "build:pages": "npm run build && node scripts/configure-pages-manifest.mjs",
+    "preview": "vite preview --configLoader runner",
+    "validate": "office-addin-manifest validate public/manifest.xml"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.390",
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^1.9.3",
+    "office-addin-manifest": "^2.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

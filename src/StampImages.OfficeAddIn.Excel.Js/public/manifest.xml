@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="TaskPaneApp">
+  <Id>b44c3445-b1d2-4867-b46d-c6d4d186ac0e</Id>
+  <Version>0.1.0.2</Version>
+  <ProviderName>StampImages</ProviderName>
+  <DefaultLocale>ja-JP</DefaultLocale>
+  <DisplayName DefaultValue="StampImages"/>
+  <Description DefaultValue="丸印・角印・日付印を作成して Excel のシートに貼り付けます。"/>
+  <IconUrl DefaultValue="https://localhost:3000/icons/stamp-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/icons/stamp-128.png"/>
+  <SupportUrl DefaultValue="https://github.com/try0/StampImages/issues"/>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.14"/>
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/index.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <Runtimes>
+          <Runtime resid="StampImages.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <FunctionFile resid="StampImages.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="StampImages.Tab">
+              <Group id="StampImages.Group">
+                <Label resid="StampImages.Name"/>
+                <Icon>
+                  <bt:Image size="16" resid="StampImages.Icon16"/>
+                  <bt:Image size="32" resid="StampImages.Icon32"/>
+                  <bt:Image size="80" resid="StampImages.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="StampImages.Insert">
+                  <Label resid="Insert.Label"/>
+                  <Supertip><Title resid="Insert.Label"/><Description resid="Insert.Help"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="StampImages.Place16"/>
+                    <bt:Image size="32" resid="StampImages.Place32"/>
+                    <bt:Image size="80" resid="StampImages.Place80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>stampSelection</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="StampImages.Place">
+                  <Label resid="Place.Label"/>
+                  <Supertip><Title resid="Place.Label"/><Description resid="Place.Help"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="StampImages.Place16"/>
+                    <bt:Image size="32" resid="StampImages.Place32"/>
+                    <bt:Image size="80" resid="StampImages.Place80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>stampSavedTargets</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="StampImages.Configure">
+                  <Label resid="Configure.Label"/>
+                  <Supertip><Title resid="Configure.Label"/><Description resid="Configure.Help"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="StampImages.Settings16"/>
+                    <bt:Image size="32" resid="StampImages.Settings32"/>
+                    <bt:Image size="80" resid="StampImages.Settings80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane"><SourceLocation resid="StampImages.Url"/></Action>
+                </Control>
+              </Group>
+              <Label resid="StampImages.Name"/>
+            </CustomTab>
+          </ExtensionPoint>
+          <ExtensionPoint xsi:type="ContextMenu">
+            <OfficeMenu id="ContextMenuCell">
+              <Control xsi:type="Button" id="StampImages.InsertAtCell">
+                <Label resid="Insert.Label"/>
+                <Supertip><Title resid="Insert.Label"/><Description resid="InsertCell.Help"/></Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="StampImages.Place16"/>
+                  <bt:Image size="32" resid="StampImages.Place32"/>
+                  <bt:Image size="80" resid="StampImages.Place80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>stampCells</FunctionName></Action>
+              </Control>
+            </OfficeMenu>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="StampImages.Icon16" DefaultValue="https://localhost:3000/icons/stamp-16.png"/>
+        <bt:Image id="StampImages.Icon32" DefaultValue="https://localhost:3000/icons/stamp-32.png"/>
+        <bt:Image id="StampImages.Icon80" DefaultValue="https://localhost:3000/icons/stamp-80.png"/>
+        <bt:Image id="StampImages.Place16" DefaultValue="https://localhost:3000/icons/ribbon-stamp-16.png"/>
+        <bt:Image id="StampImages.Place32" DefaultValue="https://localhost:3000/icons/ribbon-stamp-32.png"/>
+        <bt:Image id="StampImages.Place80" DefaultValue="https://localhost:3000/icons/ribbon-stamp-80.png"/>
+        <bt:Image id="StampImages.Settings16" DefaultValue="https://localhost:3000/icons/ribbon-settings-16.png"/>
+        <bt:Image id="StampImages.Settings32" DefaultValue="https://localhost:3000/icons/ribbon-settings-32.png"/>
+        <bt:Image id="StampImages.Settings80" DefaultValue="https://localhost:3000/icons/ribbon-settings-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="StampImages.Url" DefaultValue="https://localhost:3000/index.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="StampImages.Name" DefaultValue="StampImages"/>
+        <bt:String id="Insert.Label" DefaultValue="スタンプ貼り付け"/>
+        <bt:String id="Place.Label" DefaultValue="登録先に押印"/>
+        <bt:String id="Configure.Label" DefaultValue="スタンプ設定"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Insert.Help" DefaultValue="現在選択しているセル範囲または図形にスタンプを貼り付けます。"/>
+        <bt:String id="InsertCell.Help" DefaultValue="現在選択しているセル範囲にスタンプを貼り付けます。"/>
+        <bt:String id="Place.Help" DefaultValue="現在のシートに該当するブック内・グローバルの配置先にスタンプを貼り付けます。"/>
+        <bt:String id="Configure.Help" DefaultValue="印影の編集・プレビューと配置先の管理を開きます。"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

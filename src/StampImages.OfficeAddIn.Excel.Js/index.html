@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StampImages for Excel</title>
+    <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header class="heading">
+        <img src="./icons/stamp-32.png" width="28" height="28" alt="">
+        <h1>StampImages</h1>
+      </header>
+
+      <section class="preview" aria-label="プレビューと押印">
+        <div class="artwork"><canvas id="stamp" role="img" aria-label="印影プレビュー"></canvas></div>
+        <button id="insert" class="primary" type="button" data-excel disabled>選択位置に押す</button>
+        <div class="actions">
+          <button id="copy" type="button">PNG をコピー</button>
+          <a id="download" class="button" download="stamp.png">PNG を保存</a>
+        </div>
+        <p id="host-status" class="hint">Excel に接続しています…</p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <form id="settings" aria-label="印影の設定">
+        <label>印影の種類
+          <select name="kind">
+            <option value="three-area-circle">日付印</option>
+            <option value="circle">丸印</option>
+            <option value="rectangle">角印</option>
+          </select>
+        </label>
+        <div id="date-fields" class="fields">
+          <div class="row text-size-row">
+            <label>上段<input name="topText" maxlength="40" placeholder="部署名"></label>
+            <label>文字サイズ (px)
+              <input name="topTextSize" type="number" min="1" max="64" value="27" aria-label="上段の文字サイズ (px)">
+            </label>
+          </div>
+          <div class="row text-size-row">
+            <div class="fields date-field">
+              <label id="manual-date">中段の日付<input name="date" type="date"></label>
+              <label class="check"><input name="today" type="checkbox" checked> 今日の日付</label>
+            </div>
+            <label>文字サイズ (px)
+              <input name="middleTextSize" type="number" min="1" max="64" value="27" aria-label="中段の文字サイズ (px)">
+            </label>
+          </div>
+          <div class="row text-size-row">
+            <label>下段<input name="bottomText" maxlength="40" placeholder="氏名"></label>
+            <label>文字サイズ (px)
+              <input name="bottomTextSize" type="number" min="1" max="64" value="27" aria-label="下段の文字サイズ (px)">
+            </label>
+          </div>
+        </div>
+        <div id="text-fields" class="fields" hidden>
+          <div class="row text-size-row">
+            <label>文字<input name="text" maxlength="40"></label>
+            <label>文字サイズ (px)<input name="textSize" type="number" min="1" max="160" value="52"></label>
+          </div>
+          <label>文字の向き
+            <select name="orientation">
+              <option value="horizontal">横書き</option>
+              <option value="vertical">縦書き</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>印影の色<input name="color" type="color" value="#ef454a"></label>
+          <label>枠線
+            <select name="edge">
+              <option value="single">一重</option>
+              <option value="double">二重</option>
+            </select>
+          </label>
+        </div>
+        <details>
+          <summary>印影とサイズの詳細</summary>
+          <div class="fields detail-body">
+            <div class="row">
+              <label>書体
+                <select name="font">
+                  <option value="gothic">ゴシック</option>
+                  <option value="mincho">明朝</option>
+                </select>
+              </label>
+              <label>回転 (°)<input name="rotation" type="number" min="-180" max="180" value="0"></label>
+            </div>
+            <div class="row">
+              <label>サイズの決め方
+                <select name="placement">
+                  <option value="auto">自動</option>
+                  <option value="fit">選択範囲に合わせる</option>
+                  <option value="fixed">指定サイズ</option>
+                </select>
+              </label>
+              <label>押印サイズ (pt)<input name="size" type="number" min="12" max="600" value="64"></label>
+            </div>
+            <div class="checks">
+              <label class="check"><input name="filled" type="checkbox"> 塗りつぶし</label>
+              <label class="check"><input name="grunge" type="checkbox"> かすれ</label>
+              <label class="check"><input name="noise" type="checkbox"> ノイズ</label>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <details id="placements">
+        <summary>配置先</summary>
+        <div class="fields detail-body">
+          <label>登録先
+            <select id="target-scope">
+              <option value="workbook">このブック</option>
+              <option value="global">グローバル</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="register" type="button" data-excel disabled>選択位置を登録</button>
+            <button id="batch" type="button" data-excel disabled>一括押印</button>
+          </div>
+          <p class="hint">一括押印は、現在のシートに該当するブック内・グローバル両方の配置先を使います。</p>
+          <div id="workbook-target-panel" class="fields">
+            <p id="empty-targets" class="hint" hidden>このブックに配置先は登録されていません。</p>
+            <ul id="targets" class="target-list" aria-label="このブックの配置先"></ul>
+          </div>
+          <div id="global-target-panel" class="fields" hidden>
+            <form id="global-target-editor" aria-label="グローバルの配置先ルール" hidden>
+              <p id="global-target-position" class="target-position"></p>
+              <fieldset class="rule-fields">
+                <legend>ブック名</legend>
+                <div class="fields">
+                  <label>条件<select id="workbook-mode" aria-label="ブック名の条件"></select></label>
+                  <label>文字列・正規表現<input id="workbook-pattern" aria-label="ブック名の文字列・正規表現"></label>
+                </div>
+              </fieldset>
+              <fieldset class="rule-fields">
+                <legend>シート名</legend>
+                <div class="fields">
+                  <label>条件<select id="worksheet-mode" aria-label="シート名の条件"></select></label>
+                  <label>文字列・正規表現<input id="worksheet-pattern" aria-label="シート名の文字列・正規表現"></label>
+                </div>
+              </fieldset>
+              <p id="global-target-error" class="error" role="alert" hidden></p>
+              <div class="actions">
+                <button type="submit" class="primary">ルールを保存</button>
+                <button id="global-target-cancel" type="button">キャンセル</button>
+              </div>
+            </form>
+            <p id="empty-global-targets" class="hint" hidden>グローバルの配置先は登録されていません。</p>
+            <ul id="global-targets" class="target-list" aria-label="グローバルの配置先"></ul>
+          </div>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

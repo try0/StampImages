@@ -133,6 +133,10 @@ Blazor(Server-Side)
 --- 
 
 
+## [StampImages.OfficeAddIn.Excel.Js](src/StampImages.OfficeAddIn.Excel.Js/README.md)
+
+Office.js add-in for creating, previewing, and placing stamp images in Excel. Uses StampImages.Core.Js for rendering.
+
 ## [StampImages.OfficeAddIn.Excel](https://github.com/try0/StampImages/tree/main/src/StampImages.OfficeAddIn.Excel)
 
 ![ExcelAddIn](https://user-images.githubusercontent.com/17096601/149621776-931281ad-02fc-4729-8743-f20ace5fd70d.gif)
