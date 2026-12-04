@@ -6,6 +6,8 @@ namespace StampImages.Core.Wasm;
 
 internal sealed class StampRequest
 {
+    private const int MaxImageDimension = 4096;
+
     public string? Kind { get; init; }
     public int? Width { get; init; }
     public int? Height { get; init; }
@@ -73,6 +75,8 @@ internal sealed class StampRequest
         stamp.EdgeWidth = EdgeWidth ?? stamp.EdgeWidth;
         stamp.DoubleEdgeOffset = DoubleEdgeOffset ?? stamp.DoubleEdgeOffset;
         stamp.RotationAngle = Rotation ?? stamp.RotationAngle;
+        ValidateGeometry(stamp);
+
         foreach (var effect in Effects ?? [])
         {
             stamp.EffectTypes.Add(effect switch
@@ -84,6 +88,41 @@ internal sealed class StampRequest
         }
 
         return stamp;
+    }
+
+    private static void ValidateGeometry(BaseStamp stamp)
+    {
+        if (stamp.EdgeWidth < 0 || stamp.DoubleEdgeOffset < 0
+            || stamp is RectangleStamp { EdgeRadius: < 0 }
+            || stamp is ThreeAreaCircularStamp { DividerWidth: < 0 } or ThreeAreaCircularStamp { TopBottomTextOffset: < 0 })
+        {
+            throw new ArgumentException("Border widths, radii and offsets must be non-negative.");
+        }
+
+        int diameter = Math.Min(stamp.Size.Width, stamp.Size.Height);
+        double radius = stamp is ThreeAreaCircularStamp ? diameter / 2 : diameter / 2.0;
+        if (stamp.EdgeType == StampEdgeType.Double && stamp.DoubleEdgeOffset >= radius)
+        {
+            throw new ArgumentException("The double border must fit inside the stamp.");
+        }
+
+        long width = stamp.Size.Width + 2L * stamp.Margin.LeftRight;
+        long height = stamp.Size.Height + 2L * stamp.Margin.TopBottom;
+        if (width <= MaxImageDimension && height <= MaxImageDimension)
+        {
+            var canvasSize = new Size((int)width, (int)height);
+            if (stamp is RectangleStamp || stamp is CircularStamp && stamp.Size.Width != stamp.Size.Height)
+            {
+                canvasSize = canvasSize.GetRotatedContainerSize(stamp.RotationAngle);
+            }
+
+            if (canvasSize.Width <= MaxImageDimension && canvasSize.Height <= MaxImageDimension)
+            {
+                return;
+            }
+        }
+
+        throw new ArgumentException($"The rendered stamp, including margins and rotation, cannot exceed {MaxImageDimension} pixels on either side.");
     }
 
     private RectangleStamp CreateRectangle()
@@ -131,6 +170,11 @@ internal sealed record TextRequest(string Value, float? Size)
 
         var text = new StampText(Value);
         text.Size = Size ?? text.Size;
+        if (!float.IsFinite(text.Size) || text.Size <= 0)
+        {
+            throw new ArgumentException("Text size must be finite and positive.");
+        }
+
         return text;
     }
 }
