@@ -46,3 +46,15 @@ npm start
 4. デプロイ結果に表示される URL の末尾に `/manifest.xml` を付けて、配布用マニフェストを取得します。`try0/StampImages` の既定の Pages URL では `https://try0.github.io/StampImages/manifest.xml` です。この XML を Microsoft 365 管理センターで配布するか、試用する Excel にサイドロードします。
 
 公開用ファイルを手元で生成する場合は、このディレクトリで `npm run build:pages -- https://try0.github.io/StampImages/` を実行します。出力先は `dist/` です。ほかの HTTPS サーバーに公開する場合も、その公開 URL を引数に指定できます。`npm run validate` は開発用マニフェストを、`npx office-addin-manifest validate dist/manifest.xml` は生成した配布用マニフェストを Microsoft の検証サービスに送信して確認します。
+
+### 配布 ZIP から Windows 版 Excel に追加する
+
+1. 公開先から `StampImages.Excel.Windows.zip` をダウンロードして展開します。`try0/StampImages` の既定の公開先では `https://try0.github.io/StampImages/StampImages.Excel.Windows.zip` です。
+2. Excel を閉じ、展開したフォルダーを PowerShell で開いて、次のコマンドを実行します。
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Register-StampImagesExcel.ps1
+   ```
+
+   ローカルに展開した場合は、自分のアカウントに読み取りを許可した共有フォルダーを初回に作ります。Windows の管理者確認が表示されたら承認してください。共有フォルダーに展開した場合は、その共有パスを登録します。実行ポリシーの指定は、この起動に適用されます。
+3. Excel を開き、**ホーム → アドイン → 詳細設定 → 共有フォルダー**から **StampImages** を追加します。 [Microsoft の Windows 向け手順](https://learn.microsoft.com/ja-jp/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins)
